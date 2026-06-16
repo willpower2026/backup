@@ -3,24 +3,25 @@ const cors = require("cors");
 
 const app = express();
 
-// ✅ Allow frontend requests
 app.use(cors());
-
 app.use(express.json());
-
-const validUser = "admin";
-const validPass = "123456";
 
 app.post("/login", (req, res) => {
     const { username, password } = req.body;
 
-    if (username === validUser && password === validPass) {
-        res.json({ message: "Login successful" });
+    if (username === "admin" && password === "1234") {
+        res.json({
+            success: true,
+            message: "Login Successful"
+        });
     } else {
-        res.json({ message: "Invalid credentials" });
+        res.status(401).json({
+            success: false,
+            message: "Invalid Username or Password"
+        });
     }
 });
 
 app.listen(3000, () => {
-    console.log("Server running on http://localhost:3000");
+    console.log("Server running on port 3000");
 });
